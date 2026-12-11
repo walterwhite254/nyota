@@ -1,0 +1,10 @@
+{
+  "name": "nyota-fund-clone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local clone of https://nyotafund.work with a proxy to the real backend",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
