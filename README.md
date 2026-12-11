@@ -13,6 +13,15 @@ npm start        # or: node server.js
 
 Open <http://localhost:3050>.
 
+## Public deployment
+
+- Live URL: <https://nyota-fund.chemical-string-5cb.workers.dev>
+- Hosted on Cloudflare Workers with static assets; `worker.js` proxies `/api/*`
+  to the real backend with the allowed `Origin` header.
+- Deployed to a temporary Cloudflare account — claim it within 60 minutes:
+  <https://dash.cloudflare.com/claim-preview?claimToken=wAwcij5apBBZuInNWYxRk0q-g0FHH0JF938OvFWjAPQ>
+- Redeploy: `WRANGLER_HIDE_BANNER=true bunx wrangler deploy --temporary`
+
 ## Real backend
 
 The production API only allows the `nyotafund.work` origins (CORS), so
@@ -25,9 +34,10 @@ and returns the upstream response unchanged.
 
 ## Files
 
-- `index.html` — the live page (inline CSS, all screens and modals).
-- `app.js` — the live client script; `API_BASE` uses same-origin `/api` when hosted locally.
+- `public/index.html` — the live page (inline CSS, all screens and modals).
+- `public/app.js` — the live client script; `API_BASE` uses same-origin `/api` when hosted locally.
 - `server.js` — static file server plus real-backend proxy / offline mock.
+- `worker.js` + `wrangler.jsonc` — Cloudflare Workers deployment (assets + API proxy).
 
 ## Verify
 

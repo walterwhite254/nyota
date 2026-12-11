@@ -4,7 +4,7 @@ const path = require('path');
 const { URL } = require('url');
 
 const PORT = Number(process.env.PORT) || 3050;
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, 'public');
 const API_TARGET = (process.env.API_TARGET || 'https://api.nyotafund.work').replace(/\/+$/, '');
 const USE_MOCK = process.env.MOCK === '1';
 const SUCCESS_DELAY_MS = Number(process.env.SUCCESS_DELAY_MS) || 6000;
